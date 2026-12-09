@@ -21,8 +21,11 @@ Este proyecto busca optimizar la gestión interna de una empresa ficticia median
 
 ## 🛠️ Tecnologías y Herramientas Utilizadas
 
-
-- **Lenguajes:** Java, JavaScript
+- **Backend:** Java 17, Spring Boot 3, Spring Security, JPA
+- **Frontend:** React 18, React Router, Axios
+- **Pagos:** Mercado Pago (Checkout Pro)
+- **Monitoreo:** Prometheus y Grafana
+- **Contenedores:** Docker y Docker Compose
 - **IDE:** VSCode
 - **Documentación:** Markdown, GitHub
 - **Planificación:** Gantt en Excel
@@ -77,35 +80,71 @@ Cada módulo está diseñado para ser independiente y reutilizable, respetando p
 
 ---
 
-## ⚙️ Instalación y Ejecución
-1. Clona este repositorio en tu máquina local: **https://github.com/SamantaCordova/Aplicacion-Web-Botica.git**
-2. Crea la base de datos en MySQL usando el script incluido en la carpeta /db.
-3. Configura el archivo de conexión a la base de datos en el proyecto (config o .env).
-4. Ejecuta el proyecto en tu IDE (VSCode o IntelliJ IDEA).
-5. Accede a la aplicación desde tu navegador en: http://localhost:8080
+## ⚙️ Instalación y ejecución
+
+### Requisitos
+
+- Java 17 y Maven (o el wrapper `mvnw` incluido)
+- Node.js 18 o superior
+- MySQL 8 (por ejemplo, el de XAMPP)
+- Docker (opcional, para levantar todo con monitoreo)
+
+### 1. Base de datos
+
+1. Inicia MySQL y crea la base `botica`.
+2. Ejecuta el script [`docs/script-completo-corregido.md`](docs/script-completo-corregido.md) (o restaura el respaldo [`docs/backup/botica - Backup.sql`](docs/backup/)).
+
+### 2. Variables de entorno
+
+Copia [`.env.example`](.env.example) como `.env` y completa los valores. Las credenciales (correo, Mercado Pago, base de datos) **no se guardan en el código**; el backend las lee del entorno.
+
+### 3. Backend (Spring Boot)
+
+```bash
+cd botica-backend
+./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
+```
+
+La API queda en `http://localhost:8080/api`.
+
+### 4. Frontend (React)
+
+```bash
+cd Botica-FrontEnd
+npm install
+npm start
+```
+
+La aplicación abre en `http://localhost:3000`.
+
+### Con Docker
+
+```bash
+docker compose up --build
+```
+
+| Servicio | URL |
+|---|---|
+| Frontend | http://localhost:3000 |
+| Backend | http://localhost:8081 |
+| Prometheus | http://localhost:9090 |
+| Grafana | http://localhost:3001 |
 
 ---
 
-## 🔄 Pasos para Clonar un Repositorio desde GitHub
+## 🗂️ Estructura del repositorio
 
-1. Ingresa a [GitHub.com](https://github.com) y accede con tu cuenta.
-2. Dirígete al repositorio que deseas clonar.
-3. Haz clic en el botón verde que dice **Code**.
-4. Copia la URL que aparece en la opción **HTTPS**.
-5. Abre tu terminal (puede ser Git Bash, CMD o cualquier consola).
-6. Navega hasta la carpeta donde quieres guardar el repositorio.
-7. Escribe el siguiente comando y pega la URL copiada:
-   ```bash
-   git clone https://github.com/usuario/repositorio.git
-8. Presiona Enter y espera a que se descargue el repositorio.
-9. Una vez finalizado, tendrás una copia local del proyecto lista para trabajar.
-
-📺 Si necesitas ver cómo se hace paso a paso, puedes visualizar el siguiente video tutorial:
-👉 Clonar un repositorio Git de GitHub 2024 - YouTube
-https://www.youtube.com/watch?v=rAnn6vtLm90
+```
+Botica-FrontEnd/    Interfaz en React (catálogo, carrito, pagos, panel de administración)
+botica-backend/     API REST en Spring Boot (usuarios, productos, pedidos, Mercado Pago, correo)
+config/             Configuración de Prometheus
+docs/               Script de base de datos, respaldos y diagramas
+docker-compose.yml  Frontend + backend + Prometheus + Grafana
+```
 
 ---
-📊 Diagramas  
+
+## 📊 Diagramas  
 
 **Diagrama de Procesos (BPMN)**  
 
